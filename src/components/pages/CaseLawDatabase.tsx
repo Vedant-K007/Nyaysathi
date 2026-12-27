@@ -7,6 +7,7 @@ import { PageContainer } from '../layout/PageContainer';
 import { Card } from '../shared';
 import { useCases } from '../../contexts/CasesContext';
 import casesDataSource from '../../data/cases.json';
+import { apiUrl } from '../../services/api';
 
 const casesData = casesDataSource || [];
 
@@ -28,7 +29,7 @@ const CaseLawDatabase = () => {
     if (crimeType === 'All') { setCases(casesData); return; }
     setIsDbLoading(true);
     try {
-      const response = await fetch(`http://127.0.0.1:8001/api/cases/${crimeType}`);
+      const response = await fetch(apiUrl(`/api/cases/${crimeType}`));
       if (!response.ok) throw new Error('Failed to fetch');
       const sqlData = await response.json();
       const transformedCases = sqlData.map((c: any) => ({

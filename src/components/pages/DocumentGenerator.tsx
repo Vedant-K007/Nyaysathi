@@ -5,6 +5,7 @@ import { db } from '../../firebase';
 import { collection, addDoc, serverTimestamp } from 'firebase/firestore';
 import { useAuth } from '../../contexts/AuthContext';
 import { PageContainer, Card, LegalDisclaimer } from '../shared';
+import { apiUrl } from '../../services/api';
 
 const DocumentGenerator = () => {
   const [docType, setDocType] = useState('rental-agreement');
@@ -128,7 +129,7 @@ const DocumentGenerator = () => {
     e.preventDefault();
     setIsLoading(true);
     try {
-      const response = await fetch('http://127.0.0.1:8001/api/generate-document', {
+      const response = await fetch(apiUrl('/api/generate-document'), {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ docType, formData })

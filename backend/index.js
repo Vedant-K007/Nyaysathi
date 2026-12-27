@@ -46,6 +46,10 @@ const upload = multer({ storage: storage });
 app.use(cors()); 
 app.use(express.json()); 
 
+app.get('/health', (_req, res) => {
+  res.status(200).json({ status: 'ok' });
+});
+
 const downloadPdf = (url, retries = 2) => new Promise((resolve, reject) => {
   const attempt = (left) => {
     const req = https.get(url, { headers: { 'User-Agent': 'Mozilla/5.0' } }, (res) => {
@@ -802,6 +806,6 @@ Format your response in a clear, structured manner with proper headings and bull
 
 
 // --- Start the Server ---
-app.listen(port, '127.0.0.1', () => {
+app.listen(port, '0.0.0.0', () => {
   console.log(`[Server] Legal Buddy backend running on http://localhost:${port}`);
 });

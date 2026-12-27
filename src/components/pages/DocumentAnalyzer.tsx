@@ -5,6 +5,7 @@ import { db } from '../../firebase';
 import { collection, addDoc, serverTimestamp } from 'firebase/firestore';
 import { useAuth } from '../../contexts/AuthContext';
 import { PageContainer, Card, LegalDisclaimer } from '../shared';
+import { apiUrl } from '../../services/api';
 
 const DocumentAnalyzer = () => {
   const { currentUser } = useAuth();
@@ -36,7 +37,7 @@ const DocumentAnalyzer = () => {
       const formData = new FormData();
       formData.append('file', uploadedFile);
 
-      const response = await fetch('http://127.0.0.1:8001/api/analyze-document', {
+      const response = await fetch(apiUrl('/api/analyze-document'), {
         method: 'POST',
         body: formData
       });

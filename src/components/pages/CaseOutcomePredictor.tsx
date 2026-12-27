@@ -5,6 +5,7 @@ import { db } from '../../firebase';
 import { collection, addDoc, serverTimestamp } from 'firebase/firestore';
 import { useAuth } from '../../contexts/AuthContext';
 import { PageContainer, Card, LegalDisclaimer } from '../shared';
+import { apiUrl } from '../../services/api';
 
 const CaseOutcomePredictor = () => {
   const { currentUser } = useAuth();
@@ -38,7 +39,7 @@ const CaseOutcomePredictor = () => {
     setIsLoading(true);
     setResult(null);
     try {
-      const response = await fetch('http://127.0.0.1:8001/api/predict-outcome', {
+      const response = await fetch(apiUrl('/api/predict-outcome'), {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(formData)

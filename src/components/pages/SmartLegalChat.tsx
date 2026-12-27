@@ -7,6 +7,7 @@ import { PageContainer } from '../layout/PageContainer';
 import { Card } from '../shared';
 import ipcDataSource from '../../data/ipc.json';
 import constitutionalRightsDataSource from '../../data/constitutional-rights.json';
+import { apiUrl } from '../../services/api';
 
 const ipcData = ipcDataSource || [];
 const constitutionalRightsData = constitutionalRightsDataSource || [];
@@ -86,7 +87,7 @@ const SmartLegalChat = () => {
     setIsLoading(true);
 
     try {
-      const response = await fetch('http://127.0.0.1:8001/api/smart-chat', {
+      const response = await fetch(apiUrl('/api/smart-chat'), {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ message: userMsg, history: historyPayload, context: localContext, preferredLanguage })

@@ -64,6 +64,12 @@ This project is built with:
 
 Simply open [Lovable](https://lovable.dev/projects/b1c3ec5c-6d1a-481a-87af-f2bfb8c4e32f) and click on Share -> Publish.
 
+For a Vercel + Render deployment, deploy the frontend to Vercel and create the
+backend service from the repository's `render.yaml` Blueprint. Set Vercel's
+`VITE_API_URL` environment variable to the Render API URL and add the Vercel
+domain to Firebase Authentication's authorized domains. See
+[backend/README.md](backend/README.md) for details.
+
 ## Can I connect a custom domain to my Lovable project?
 
 Yes, you can!

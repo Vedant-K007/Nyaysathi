@@ -3,6 +3,7 @@ import { Loader2, Scale, CalendarDays, Gavel, ArrowRight, X, ExternalLink, Globe
 import { PageContainer } from '../layout/PageContainer';
 import { Card } from '../shared';
 import { getVerdictImage, MOCK_VERDICTS } from '../../utils/mockData';
+import { apiUrl } from '../../services/api';
 
 const RecentVerdicts = () => {
   const [verdicts, setVerdicts] = useState<any[]>([]);
@@ -15,7 +16,7 @@ const RecentVerdicts = () => {
       setIsLoading(true);
       setError(null);
       try {
-        const response = await fetch('http://127.0.0.1:8001/api/recent-verdicts');
+        const response = await fetch(apiUrl('/api/recent-verdicts'));
         let processedVerdicts = [];
         
         if (response.ok) {
